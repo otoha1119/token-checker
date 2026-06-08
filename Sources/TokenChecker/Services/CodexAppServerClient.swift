@@ -596,7 +596,7 @@ extension CodexRateLimitsDTO {
     private static func toRateLimit(_ window: Window) -> RateLimit? {
         guard let used = window.usedPercent, let resets = window.resetsAt else { return nil }
         // Window モデル内の usedPercent は 0-100 の Int 想定なので /100 で 0.0-1.0 化。
-        // 負値は API バグとして 0 に丸める。上限は呼び出し側 (MenuBarLabel) で表示時に処理。
+        // 負値は API バグとして 0 に丸める。上限は表示側で処理。
         let utilization = max(0, Double(used) / 100.0)
         let date = Date(timeIntervalSince1970: TimeInterval(resets))
         return RateLimit(utilization: utilization, resetsAt: date)
