@@ -20,6 +20,12 @@ struct MenuBarLabel: View {
     private var renderedImage: NSImage? {
         let claude = utilization(from: viewModel.snapshot.claude)
         let codex = utilization(from: viewModel.snapshot.codex)
+        let isDark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        // ダークモード: 黒の半透明背景で白アイコンを浮き上がらせる
+        // ライトモード: 白の半透明背景で黒アイコンのコントラストを補助
+        let bgColor = isDark
+            ? Color(white: 0.0, opacity: 0.25)
+            : Color(white: 1.0, opacity: 0.55)
         let content = HStack(spacing: 6) {
             HStack(spacing: 3) {
                 DonutChartView(
@@ -42,10 +48,13 @@ struct MenuBarLabel: View {
                     .font(.system(size: 11, weight: .semibold))
             }
         }
-        .padding(.horizontal, 2)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .background(Capsule().fill(bgColor))
         .foregroundStyle(Color.primary)
-
-        let renderer = ImageRenderer(content: content)
+        let renderer = ImageRenderer(
+            content: content.environment(\.colorScheme, isDark ? .dark : .light)
+        )
         // ビットマップは高 DPI で焼いておく．image.size には触らない
         // （触ると point 単位として誤認されて表示サイズまで縮んでしまう）．
         let maxScale = NSScreen.screens.map(\.backingScaleFactor).max() ?? 2
