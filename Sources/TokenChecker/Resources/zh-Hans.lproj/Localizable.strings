@@ -13,6 +13,7 @@
 "error.fetch_failed" = "获取失败";
 "error.invalid_response" = "无效响应。";
 "error.keychain_token_missing" = "Keychain 中未找到 Claude Code OAuth token。请在终端运行 `claude login`。";
+"error.token_expired" = "登录会话已过期，请运行 `claude login` 重新验证。";
 "error.network" = "网络错误：%@";
 "error.timeout" = "请求超时。";
 "error.unknown" = "原因不明";

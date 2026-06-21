@@ -13,6 +13,7 @@
 "error.fetch_failed" = "Fetch failed";
 "error.invalid_response" = "Invalid response.";
 "error.keychain_token_missing" = "Claude Code OAuth token was not found in Keychain. Run `claude login` in Terminal.";
+"error.token_expired" = "Login session has expired. Run `claude login` to re-authenticate.";
 "error.network" = "Network error: %@";
 "error.timeout" = "The request timed out.";
 "error.unknown" = "Unknown cause";

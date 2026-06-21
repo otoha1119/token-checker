@@ -13,6 +13,7 @@
 "error.fetch_failed" = "取得失敗";
 "error.invalid_response" = "不正なレスポンスです。";
 "error.keychain_token_missing" = "Claude Code の OAuth トークンが Keychain に見つかりません。ターミナルで `claude login` を実行してください。";
+"error.token_expired" = "ログインセッションが期限切れです。`claude login` で再認証してください。";
 "error.network" = "ネットワークエラー: %@";
 "error.timeout" = "通信がタイムアウトしました。";
 "error.unknown" = "原因不明";
