@@ -75,21 +75,26 @@ struct ServiceSectionView: View {
                     .foregroundStyle(color(for: limit.utilization))
             }
             ProgressBarView(value: limit.utilization)
-            Text(resetLabel(limit.resetsAt))
+            Text(ResetCountdownFormatter.label(until: limit.resetsAt, language: language))
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
         }
     }
 
     private func secondaryRow(label: String, limit: RateLimit) -> some View {
-        HStack {
-            Text(label)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-            Spacer()
-            Text("\(limit.percent)%")
-                .font(.system(size: 11))
-                .foregroundStyle(color(for: limit.utilization))
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(label)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("\(limit.percent)%")
+                    .font(.system(size: 11))
+                    .foregroundStyle(color(for: limit.utilization))
+            }
+            Text(ResetCountdownFormatter.label(until: limit.resetsAt, language: language))
+                .font(.system(size: 10))
+                .foregroundStyle(.tertiary)
         }
     }
 
@@ -127,21 +132,4 @@ struct ServiceSectionView: View {
         return .red
     }
 
-    private func resetLabel(_ date: Date) -> String {
-        let now = Date()
-        if date <= now { return L10n.tr("reset.soon", language: language) }
-        let f = DateComponentsFormatter()
-        var calendar = Calendar.current
-        calendar.locale = language.locale
-        f.calendar = calendar
-        f.allowedUnits = [.hour, .minute]
-        f.unitsStyle = .abbreviated
-        let rel = f.string(from: now, to: date) ?? "—"
-        let formatter = DateFormatter()
-        formatter.locale = language.locale
-        formatter.dateStyle = .none
-        formatter.timeStyle = .short
-        let absolute = formatter.string(from: date)
-        return L10n.format("reset.remaining", language: language, rel, absolute)
-    }
 }
