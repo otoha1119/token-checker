@@ -9,8 +9,11 @@ final class UsageViewModel {
     // nonisolated 化する。providers 自体は immutable なので Sendable 違反は起きない。
     private nonisolated let claudeProvider: UsageProvider
     private nonisolated let codexProvider: UsageProvider
+    private nonisolated let historyStore: UsageHistoryStore
 
     var snapshot: UsageSnapshot = .empty
+    /// 推移グラフ用の時系列。`refresh()` のたびに 1 点追記され、`UsageHistoryStore` に永続化される。
+    var history: [UsageHistoryPoint] = []
     var isLoading: Bool = false
     var pollingInterval: PollingInterval {
         didSet { persistInterval() }
@@ -18,10 +21,12 @@ final class UsageViewModel {
 
     init(
         claudeProvider: UsageProvider = ClaudeUsageProvider(),
-        codexProvider: UsageProvider = CodexUsageProvider()
+        codexProvider: UsageProvider = CodexUsageProvider(),
+        historyStore: UsageHistoryStore = UsageHistoryStore()
     ) {
         self.claudeProvider = claudeProvider
         self.codexProvider = codexProvider
+        self.historyStore = historyStore
         self.pollingInterval = Self.loadPersistedInterval()
     }
 
@@ -60,7 +65,15 @@ final class UsageViewModel {
         async let codex = fetchCodex()
 
         let (c, x) = await (claude, codex)
-        snapshot = UsageSnapshot(claude: c, codex: x, fetchedAt: Date())
+        let fetchedAt = Date()
+        snapshot = UsageSnapshot(claude: c, codex: x, fetchedAt: fetchedAt)
+        history = await historyStore.record(
+            claudeFiveHour: c.value?.fiveHour?.utilization,
+            claudeWeekly: c.value?.weekly?.utilization,
+            codexFiveHour: x.value?.fiveHour?.utilization,
+            codexWeekly: x.value?.weekly?.utilization,
+            at: fetchedAt
+        )
     }
 
     private func fetchClaude() async -> Result<ServiceUsage, DomainError> {

@@ -35,6 +35,9 @@
 "settings.launch_at_login" = "Launch at login";
 "settings.refresh_interval" = "Refresh interval";
 "status.loading" = "Fetching...";
+"trend.title" = "Trend";
+"trend.range.day" = "24h";
+"trend.range.week" = "1 week";
 "window.five_hour" = "5 hours";
 "window.five_hour.no_data" = "No 5-hour window data";
 "window.weekly" = "Weekly";
