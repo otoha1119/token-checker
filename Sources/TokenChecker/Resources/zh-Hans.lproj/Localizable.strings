@@ -36,6 +36,7 @@
 "settings.refresh_interval" = "刷新间隔";
 "status.loading" = "获取中...";
 "trend.title" = "趋势";
+"trend.no_data" = "此时间范围没有数据";
 "trend.range.day" = "24小时";
 "trend.range.week" = "1周";
 "window.five_hour" = "5 小时";

@@ -36,6 +36,7 @@
 "settings.refresh_interval" = "Refresh interval";
 "status.loading" = "Fetching...";
 "trend.title" = "Trend";
+"trend.no_data" = "No data for this range";
 "trend.range.day" = "24h";
 "trend.range.week" = "1 week";
 "window.five_hour" = "5 hours";

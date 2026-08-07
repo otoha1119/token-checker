@@ -36,6 +36,7 @@
 "settings.refresh_interval" = "更新間隔";
 "status.loading" = "取得中…";
 "trend.title" = "推移";
+"trend.no_data" = "この期間のデータがありません";
 "trend.range.day" = "24時間";
 "trend.range.week" = "1週間";
 "window.five_hour" = "5時間";

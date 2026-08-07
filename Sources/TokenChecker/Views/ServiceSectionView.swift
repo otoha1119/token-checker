@@ -107,24 +107,25 @@ struct ServiceSectionView: View {
     @ViewBuilder
     private var trendChart: some View {
         let series = trendSeries
-        if series.count >= 2 {
-            let lineColor = color(for: series.last?.value ?? 0)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text(L10n.tr("trend.title", language: language))
-                        .font(.system(size: 10))
-                        .foregroundStyle(.tertiary)
-                    Spacer()
-                    Picker("", selection: $trendRange) {
-                        ForEach(TrendRange.allCases) { range in
-                            Text(range.label(language: language)).tag(range)
-                        }
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(L10n.tr("trend.title", language: language))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.tertiary)
+                Spacer()
+                Picker("", selection: $trendRange) {
+                    ForEach(TrendRange.allCases) { range in
+                        Text(range.label(language: language)).tag(range)
                     }
-                    .labelsHidden()
-                    .pickerStyle(.segmented)
-                    .controlSize(.mini)
-                    .fixedSize()
                 }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .controlSize(.mini)
+                .fixedSize()
+            }
+
+            if series.count >= 2 {
+                let lineColor = color(for: series.last?.value ?? 0)
                 Chart(series, id: \.date) { point in
                     // 積分範囲のように塗りつぶした薄い面 + くっきりした折れ線。
                     AreaMark(
@@ -157,9 +158,15 @@ struct ServiceSectionView: View {
                 // 軸ラベルが右端で切れないよう左右に余白を確保する。
                 .chartXScale(range: .plotDimension(padding: 16))
                 .frame(height: 72)
+            } else {
+                Text(L10n.tr("trend.no_data", language: language))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(height: 72)
             }
-            .padding(.top, 2)
         }
+        .padding(.top, 2)
     }
 
     private func yDomain(for series: [(date: Date, value: Double)]) -> ClosedRange<Double> {
