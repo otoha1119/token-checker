@@ -2,6 +2,7 @@ import Foundation
 
 enum DomainError: Error, Equatable, LocalizedError, Sendable {
     case keychainTokenMissing
+    case tokenExpired
     case anthropicUnauthorized
     case anthropicRateLimited(retryAfter: TimeInterval?)
     case anthropicHTTP(status: Int)
@@ -25,6 +26,8 @@ enum DomainError: Error, Equatable, LocalizedError, Sendable {
         switch self {
         case .keychainTokenMissing:
             return L10n.tr("error.keychain_token_missing", language: language)
+        case .tokenExpired:
+            return L10n.tr("error.token_expired", language: language)
         case .anthropicUnauthorized:
             return L10n.tr("error.anthropic_unauthorized", language: language)
         case .anthropicRateLimited(let retryAfter):

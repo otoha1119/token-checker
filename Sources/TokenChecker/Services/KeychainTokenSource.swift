@@ -61,6 +61,14 @@ struct KeychainTokenSource: Sendable {
         guard let token = payload.claudeAiOauth?.accessToken, !token.isEmpty else {
             throw DomainError.keychainTokenMissing
         }
+
+        if let expiresAtMs = payload.claudeAiOauth?.expiresAt {
+            let expiresAt = Date(timeIntervalSince1970: TimeInterval(expiresAtMs) / 1000.0)
+            if expiresAt <= Date() {
+                throw DomainError.tokenExpired
+            }
+        }
+
         return token
     }
 }
@@ -75,9 +83,11 @@ private struct KeychainPayload: Decodable {
 
     struct OAuth: Decodable {
         let accessToken: String?
+        let expiresAt: Int?
 
         enum CodingKeys: String, CodingKey {
             case accessToken = "accessToken"
+            case expiresAt = "expiresAt"
         }
     }
 }

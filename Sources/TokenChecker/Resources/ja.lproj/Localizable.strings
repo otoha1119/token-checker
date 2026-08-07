@@ -13,6 +13,7 @@
 "error.fetch_failed" = "取得失敗";
 "error.invalid_response" = "不正なレスポンスです。";
 "error.keychain_token_missing" = "Claude Code の OAuth トークンが Keychain に見つかりません。ターミナルで `claude login` を実行してください。";
+"error.token_expired" = "ログインセッションが期限切れです。`claude login` で再認証してください。";
 "error.network" = "ネットワークエラー: %@";
 "error.timeout" = "通信がタイムアウトしました。";
 "error.unknown" = "原因不明";
@@ -34,6 +35,10 @@
 "settings.launch_at_login" = "ログイン時に自動起動";
 "settings.refresh_interval" = "更新間隔";
 "status.loading" = "取得中…";
+"trend.title" = "推移";
+"trend.no_data" = "この期間のデータがありません";
+"trend.range.day" = "24時間";
+"trend.range.week" = "1週間";
 "window.five_hour" = "5時間";
 "window.five_hour.no_data" = "5時間ウィンドウのデータがありません";
 "window.weekly" = "週次";

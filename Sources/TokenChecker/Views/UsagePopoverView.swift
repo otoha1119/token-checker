@@ -16,6 +16,7 @@ struct UsagePopoverView: View {
                 title: "Claude Code",
                 brand: .claude,
                 result: viewModel.snapshot.claude,
+                history: viewModel.history,
                 language: language,
                 loginAction: { viewModel.openClaudeLogin() }
             )
@@ -26,6 +27,7 @@ struct UsagePopoverView: View {
                 title: "Codex",
                 brand: .codex,
                 result: viewModel.snapshot.codex,
+                history: viewModel.history,
                 language: language,
                 loginAction: { viewModel.openCodexLogin() }
             )
